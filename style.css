@@ -1,0 +1,431 @@
+/* ================= GLOBAL ================= */
+:root {
+  --primary: #8bd69b; /* light green */
+  --dark: #2f7a3b;    /* deeper green */
+  --accent: #ff9f43;  /* orange accent */
+  --light: #f7fff9;
+  --text: #1f2937;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: var(--text);
+  padding-top: 72px;
+  line-height: 1.7;
+}
+
+h1, h2, h3, h4, h5 {
+  color: var(--dark);
+  font-weight: 600;
+}
+
+.section {
+  padding: 90px 0;
+}
+
+.bg-soft {
+  background: var(--light);
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(6px);
+}
+
+.navbar-brand {
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.nav-link {
+  color: var(--dark);
+  margin-left: 14px;
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 999px;
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.nav-link:hover {
+  color: #ffffff;
+  background: var(--accent);
+  transform: translateY(-1px);
+}
+
+/* ================= HERO ================= */
+.hero {
+  background: linear-gradient(135deg, var(--accent), var(--primary));
+  color: white;
+  text-align: center;
+  padding: 140px 0;
+}
+
+.hero h1 {
+  color: white;
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.hero p {
+  max-width: 720px;
+  margin: 18px auto 30px;
+  opacity: 0.95;
+}
+
+.hero .btn {
+  padding: 12px 26px;
+  border-radius: 30px;
+}
+
+/* ================= CARDS ================= */
+.service-card,
+.pricing-card {
+  background: white;
+  padding: 32px;
+  border-radius: 16px;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.08);
+  transition: all 0.3s ease;
+  height: 100%;
+}
+
+.service-card:hover,
+.pricing-card:hover {
+  transform: translateY(-10px);
+}
+
+.service-card i {
+  font-size: 36px;
+  color: var(--primary);
+  margin-bottom: 14px;
+}
+
+/* Ensure service cards are equal height, centered and spaced */
+
+#services .row {
+  align-items: stretch;
+  gap: 24px;
+  justify-content: center;
+}
+
+/* Make bootstrap cols center their content so cards can have fixed max-width */
+#services .row > [class*="col-"] {
+  display: flex;
+  justify-content: center;
+}
+
+.service-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+  gap: 12px;
+  padding: 20px;
+  min-height: 160px;
+  max-width: 300px;
+  width: 100%;
+}
+
+.service-card h5 {
+  margin-top: 6px;
+  margin-bottom: 6px;
+}
+
+.service-card p {
+  color: #475569;
+  margin-bottom: 0;
+}
+
+/* ================= PROJECTS SECTION ================= */
+
+.projects-section {
+  background: linear-gradient(
+    180deg,
+    var(--light) 0%,
+    #ffffff 100%
+  );
+}
+
+.project-card-v2 {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 28px 26px;
+  height: 100%;
+  position: relative;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+  transition: all 0.35s ease;
+  border: 1px solid rgba(139, 214, 155, 0.08);
+}
+
+.project-card-v2:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 18px 40px rgba(139, 214, 155, 0.2);
+  border-color: rgba(139, 214, 155, 0.3);
+}
+
+/* Icon */
+.project-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--dark));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.project-icon i {
+  color: #ffffff;
+  font-size: 22px;
+}
+
+/* Category */
+.project-category {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--primary);
+  background: rgba(139, 214, 155, 0.1);
+  padding: 4px 10px;
+  border-radius: 20px;
+  margin-bottom: 10px;
+}
+
+/* Title */
+.project-card-v2 h5 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: var(--dark);
+}
+
+/* Description */
+.project-card-v2 p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #374151;
+  margin-bottom: 16px;
+}
+
+/* Link */
+.project-link {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--primary);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.project-link:hover {
+  color: var(--dark);
+  text-decoration: underline;
+}
+
+/* ================= PRICING TABLE ================= */
+
+.pricing-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+}
+
+.pricing-table th,
+.pricing-table td {
+  padding: 18px;
+  border: 1px solid rgba(0,0,0,0.06);
+  text-align: center;
+  vertical-align: middle;
+}
+
+.pricing-table thead th {
+  background: var(--light);
+  font-weight: 700;
+  color: var(--dark);
+  position: relative;
+}
+
+.pricing-table td:first-child {
+  text-align: left;
+  font-weight: 600;
+  color: #374151;
+}
+
+.plan-price {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--dark);
+  margin-top: 6px;
+}
+
+.pricing-table i.fa-check {
+  color: var(--primary);
+  font-size: 18px;
+}
+
+/* Highlight Standard Plan */
+.pricing-table th.popular {
+  background: rgba(139, 214, 155, 0.15);
+}
+
+.table-badge {
+  background: var(--primary);
+  color: #fff;
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 14px;
+  display: inline-block;
+  margin-top: 6px;
+}
+
+.cta-row td {
+  background: var(--light);
+}
+
+/* Responsive */
+@media (max-width: 767px) {
+  .pricing-table th,
+  .pricing-table td {
+    font-size: 13px;
+    padding: 12px 8px;
+  }
+}
+
+
+
+
+
+/* ================= TESTIMONIALS (NEW STRUCTURE) ================= */
+
+.testimonial-box {
+  background: #ffffff;
+  padding: 32px 28px;
+  border-radius: 18px;
+  height: 100%;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.testimonial-box:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 18px 40px rgba(139, 214, 155, 0.2);
+}
+
+.testimonial-box i {
+  font-size: 28px;
+  color: var(--primary);
+  margin-bottom: 14px;
+}
+
+.testimonial-box p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #374151;
+  margin-bottom: 18px;
+}
+
+.testimonial-box h6 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 4px;
+}
+
+.testimonial-box span {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+/* Responsive */
+@media (max-width: 767px) {
+  .testimonial-box {
+    padding: 24px 20px;
+  }
+}
+
+
+/* ================= COUNTERS ================= */
+.counter-box {
+  text-align: center;
+  padding: 20px;
+}
+
+.counter-box h2 {
+  color: var(--primary);
+  font-size: 40px;
+}
+
+/* ================= FAQ ================= */
+.accordion-button {
+  font-weight: 600;
+}
+
+.accordion-button:not(.collapsed) {
+  background: var(--light);
+  color: var(--dark);
+}
+
+/* ================= BLOG / INSIGHTS ================= */
+
+.blog-card {
+  background: #ffffff;
+  padding: 30px 26px;
+  border-radius: 18px;
+  height: 100%;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  border: 1px solid rgba(139, 214, 155, 0.1);
+}
+
+.blog-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 18px 40px rgba(139, 214, 155, 0.2);
+}
+
+.blog-category {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--primary);
+  background: rgba(139, 214, 155, 0.12);
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin-bottom: 12px;
+}
+
+.blog-card h5 {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--dark);
+  margin-bottom: 12px;
+}
+
+.blog-card p {
+  font-size: 14px;
+  color: #374151;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+.blog-link {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.blog-link:hover {
+  text-decoration: underline;
+  color: var(--dark);
+}
+
+
+/* ================= FOOTER ================= */
+footer {
+  background: var(--dark);
+  color: white;
+}
